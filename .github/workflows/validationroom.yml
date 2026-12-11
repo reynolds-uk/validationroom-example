@@ -1,0 +1,28 @@
+name: ValidationRoom
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write # comments the report on the pull request
+  id-token: write # Sigstore signs the receipt with this job's identity
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: reynolds-uk/validationroom/action@f06350a7220306abe7adf6bf5ffa99bab0f24a26 # main, 11th December 2026
+        with:
+          install-command: npm install
+          app-start-command: npm run dev
+          # Server code may read with the service-role key, so the app gets the
+          # key of the local Supabase in the job (not a real one).
+          app-service-role-key: true
