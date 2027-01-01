@@ -20,3 +20,7 @@ supabase start
 npm run dev
 npx validationroom verify
 ```
+
+## Licence
+
+[Apache 2.0](LICENSE), the same as ValidationRoom.
